@@ -1,0 +1,8 @@
+.env
+.env.*
+*.pem
+*.ppk
+.aws/
+credentials
+*.tfstate*
+__pycache__/

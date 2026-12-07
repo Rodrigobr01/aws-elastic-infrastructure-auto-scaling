@@ -1,0 +1,8 @@
+Transcrição seletiva anonimizada; UTC.
+2026-12-07T00:16:48.334Z | Launching a new EC2 instance: EC2-A | Successful
+2026-12-07T00:16:48.367Z | Launching a new EC2 instance: EC2-B | Successful
+2026-12-07T00:29:31.801Z | Launching a new EC2 instance: EC2-C | Successful
+Cause (trecho): At 2026-12-07T00:29:21Z a monitor alarm [AlarmHigh] in state ALARM triggered policy WebServerScalingPolicy changing the desired capacity from 2 to 3.
+2026-12-07T00:47:07.427Z | Terminating EC2 instance: EC2-C | Successful
+Cause (trecho): At 2026-12-07T00:46:54Z a monitor alarm [AlarmLow] in state ALARM triggered policy WebServerScalingPolicy changing the desired capacity from 3 to 2.
+Final DescribeAutoScalingGroups: WebServerASG | MinSize 2 | MaxSize 4 | DesiredCapacity 2

@@ -1,0 +1,16 @@
+Transcrição seletiva anonimizada.
+Inicial:
+CPUUtilization10Sec | AWS/EC2 | Period 10 | EvaluationPeriods 3 | INSUFFICIENT_DATA | threshold 50
+CPUUtilization10Sec | AWS/EC2 | Period 10 | EvaluationPeriods 15 | INSUFFICIENT_DATA | threshold 45
+EC2-A e EC2-B: Monitoring.State disabled
+Após editar política:
+CPUUtilization | 60 | ALARM | 50.0
+CPUUtilization | 60 | OK | 35.0
+Antes do scale-in:
+AlarmHigh GreaterThanThreshold 50.0 60 3 OK
+AlarmLow LessThanThreshold 35.0 60 15 OK
+StateReason: Threshold Crossed: 2 datapoints [55.65315271964236 (07/12/26 00:25:00), 42.995271541591194 (07/12/26 00:20:00)] were not less than the threshold (35.0).
+Após monitor-instances:
+EC2-A enabled
+EC2-B enabled
+EC2-C enabled

@@ -1,0 +1,32 @@
+digraph AWS {
+ graph [bgcolor="#ffffff", pad="0.3", ranksep="0.6", fontname="Arial", label="AWS | Infraestrutura observada · Oregon (us-west-2)", labelloc=t, fontsize=20];
+ node [shape=box, style="rounded,filled", fontname="Arial", color="#64748b", fillcolor="#f1f5f9", margin="0.18,0.12"];
+ edge [fontname="Arial",fontsize=10,color="#475569"];
+ internet [label="Usuários / Internet"];
+ subgraph cluster_vpc {
+ label="Lab VPC · 10.0.0.0/16"; color="#94a3b8"; style="rounded";
+ alb [label="Application Load Balancer\nWebServerELB · HTTP:80",fillcolor="#ede9fe",color="#7c3aed"];
+ tg [label="Target Group · webserver-app\n/index.php · HTTP 200",fillcolor="#ede9fe",color="#7c3aed"];
+ subgraph cluster_asg {
+ label="WebServerASG · mínimo 2 / máximo 4"; color="#ea580c"; style="rounded,dashed";
+ a [label="EC2-A · t3.micro\nus-west-2a · Public Subnet 1\n10.0.1.0/24",fillcolor="#fff1df",color="#ea580c"];
+ b [label="EC2-B · t3.micro\nus-west-2b · Public Subnet 2\n10.0.3.0/24",fillcolor="#fff1df",color="#ea580c"];
+ {rank=same;a;b;}
+ }
+ host [label="Command Host\nAWS CLI · IAM Role"];
+ origin [label="Servidor original\nWebServer · Apache + PHP",fillcolor="#fff1df"];
+ alb -> tg;
+ tg -> a; tg -> b;
+ host -> origin [style=dashed,label="provisionamento"];
+ }
+ ami [label="WebServerAMI",fillcolor="#fff1df"];
+ lt [label="WebServerTemplate\nt3.micro · HTTPAccess",fillcolor="#fff1df"];
+ cw [label="CloudWatch\nCPU média · alvo 50%",fillcolor="#fce7f3",color="#be185d"];
+ internet -> alb;
+ origin -> ami [label="create-image"];
+ ami -> lt;
+ lt -> a [style=dashed,label="provisiona"]; lt -> b [style=dashed];
+ a -> cw [style=dashed,label="métricas"]; b -> cw [style=dashed];
+ cw -> lt [style=invis]; 
+ cw -> a [style=dashed,label="política ASG 2→3→2",constraint=false,color="#be185d"];
+}
